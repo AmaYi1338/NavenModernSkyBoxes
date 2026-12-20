@@ -1,0 +1,58 @@
+NavenModern SkyBoxes integration
+
+1. Module registration
+
+In:
+com/heypixel/heypixelmod/obsoverlay/modules/ModuleManager.java
+
+Add this import if it is not already present:
+import com.heypixel.heypixelmod.obsoverlay.modules.impl.render.SkyBoxes;
+
+Add one instance to the module collection:
+new SkyBoxes(),
+
+The supplied NavenModern source already contains this registration.
+
+2. Mixin registration
+
+In:
+src/main/resources/Naven-Modern.mixins.json
+
+Add this entry to the "client" array:
+"MixinLevelRenderer"
+
+Do not add a second mixin config. The supplied NavenModern source already has this entry.
+
+3. Host framework dependencies
+
+These are provided by NavenModern and are intentionally not duplicated in this module package:
+
+- obsoverlay.modules.Category
+- obsoverlay.modules.Module
+- obsoverlay.modules.ModuleInfo
+- obsoverlay.values.ValueBuilder
+- obsoverlay.values.impl.BooleanValue
+- obsoverlay.values.impl.FloatValue
+- obsoverlay.Naven
+- obsoverlay.modules.ModuleManager
+
+4. Platform dependencies
+
+Provided by the Minecraft/Forge development environment:
+
+- Minecraft 1.20.1 client classes
+- Mojang Blaze3D rendering classes
+- JOML
+- Log4j
+- SpongePowered Mixin
+
+5. Resource-pack layout
+
+The renderer reads OptiFine-style resources from:
+assets/minecraft/optifine/sky/world0/
+assets/minecraft/optifine/sky/world1/
+
+Each layer uses a .properties file and a 3x2 six-face PNG atlas.
+
+This package contains the module integration sources only. It does not bundle Minecraft,
+Forge, Mixin, NavenModern framework classes, or third-party runtime libraries.
